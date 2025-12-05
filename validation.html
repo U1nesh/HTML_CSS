@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Basic Form Validation</h3>
+
+<form onsubmit="return validateForm()">
+  Name: <input type="text" id="name"><br><br>
+  Email: <input type="text" id="email"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+function validateForm() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let msg = document.getElementById("msg");
+
+  if (name === "" || email === "") {
+    msg.innerText = "Please fill all fields";
+    return false; // stop form submit
+  }
+
+  msg.innerText = "Form submitted!";
+  return true; // allow submit
+}
+</script>
+
+</body>
+</html>
